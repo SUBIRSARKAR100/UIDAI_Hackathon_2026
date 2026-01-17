@@ -1,0 +1,222 @@
+/* Policies Page Styles */
+
+.policies-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.policies-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+}
+
+.header-filters {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.filter-select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+
+.policy-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.stat-card {
+    background: #FFFFFF;
+    border: 2px solid #000000;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+    color: var(--color-text-card-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-card .stat-value {
+    display: block;
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-text-card-primary);
+}
+
+.stat-card .stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-card-secondary);
+}
+
+.stat-card.critical .stat-value {
+    color: #000000;
+}
+
+.stat-card.high .stat-value {
+    color: #000000;
+}
+
+.stat-card.medium .stat-value {
+    color: #000000;
+}
+
+.policies-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.policy-card {
+    background: #FFFFFF;
+    border: 2px solid #000000;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-base);
+    cursor: pointer;
+    color: var(--color-text-card-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.policy-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.policy-card.critical {
+    border-left: 3px solid #FFFFFF;
+}
+
+.policy-card.high {
+    border-left: 3px solid #FFFFFF;
+}
+
+.policy-card.medium {
+    border-left: 3px solid #FFFFFF;
+}
+
+.policy-card.low {
+    border-left: 3px solid #FFFFFF;
+}
+
+.policy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-md);
+}
+
+.policy-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+.severity-badge {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    background: #FFFFFF;
+    color: #000000;
+    border: 2px solid #000000;
+    box-shadow: 2px 2px 0px #000000;
+}
+
+.severity-badge.critical {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+.severity-badge.high {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+.severity-badge.medium {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+.severity-badge.low {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+.policy-reason {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.policy-meta {
+    display: flex;
+    gap: var(--spacing-xl);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.policy-meta span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.policy-meta strong {
+    color: var(--color-text);
+}
+
+/* Modal Styles */
+.modal-body .policy-detail-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.modal-body .policy-detail-section h4 {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-sm);
+}
+
+.modal-body .steps-list {
+    list-style: none;
+    counter-reset: steps;
+}
+
+.modal-body .steps-list li {
+    counter-increment: steps;
+    padding: var(--spacing-sm) 0;
+    padding-left: var(--spacing-xl);
+    position: relative;
+    font-size: var(--font-size-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal-body .steps-list li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .policy-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
